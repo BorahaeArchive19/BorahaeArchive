@@ -123,7 +123,7 @@ const I18N = {
     "common.minRead": "min de lectura",
     "common.noResults": "No se encontraron AUs con esos filtros."
   },
-  en: {
+    en: {
     "nav.account": "Account",
     "nav.explore": "Explore AUs",
     "nav.library": "My Library",
@@ -245,7 +245,7 @@ const I18N = {
     "common.minRead": "min read",
     "common.noResults": "No AUs found matching those filters."
   },
-  pt: {
+   pt: {
     "nav.account": "Conta",
     "nav.explore": "Explorar AUs",
     "nav.library": "Minha Biblioteca",
@@ -413,15 +413,391 @@ const I18N = {
     "reader.exportTxt": ".txt 다운로드",
     "reader.noteStart": "작가의 시작 노트",
     "reader.noteEnd": "작가의 후기",
-    "readfunction resetFilters() {
+    "reader.comments": "댓글",
+    "reader.commentPlaceholder": "작가에게 응원의 댓글을 남겨주세요...",
+    "reader.sendComment": "댓글 등록",
+    "soundtrack.title": "AU 사운드트랙",
+    "soundtrack.openLink": "음악 링크 열기 ↗",
+    "soundtrack.searchYt": "YouTube에서 검색 ↗",
+    "soundtrack.searchSpotify": "Spotify에서 검색 ↗",
+    "soundtrack.audioError": "외부 서버에서 직접 재생이 차단되었습니다. 새 탭에서 열어주세요.",
+    "library.title": "내 서재 및 열람 기록",
+    "library.subtitle": "이 기기에 저장된 AU와 최근 읽기 진행률입니다.",
+    "library.empty": "아직 서재에 저장된 작품이 없습니다.",
+    "publish.title": "작품 연재 스튜디오",
+    "publish.new": "새 초안",
+    "publish.storyTitle": "AU 제목 *",
+    "publish.pairing": "메인 커플링 / 조합 *",
+    "publish.language": "작품 언어",
+    "publish.status": "연재 상태",
+    "publish.rating": "연령 등급",
+    "publish.setting": "배경 / 지역",
+    "publish.visibility": "공개 설정",
+    "publish.omegaverse": "이 작품은 오메가버스 세계관입니다",
+    "publish.warnings": "콘텐츠 주의사항 (CW)",
+    "publish.tags": "태그 (쉼표로 구분)",
+    "publish.soundtrack": "사운드트랙 (.mp3 직접 링크, YouTube/Spotify URL 또는 곡 제목)",
+    "publish.synopsis": "줄거리 *",
+    "publish.chapterTitle": "1화 제목 *",
+    "publish.authorNoteStart": "작가의 시작 노트 (선택)",
+    "publish.chapterContent": "본문 내용 *",
+    "publish.authorNoteEnd": "작가의 후기 (선택)",
+    "publish.preview": "미리보기",
+    "publish.submit": "저장 및 게시",
+    "community.title": "작가 및 커뮤니티",
+    "community.subtitle": "활동 중인 프로필, 관리자 공지 및 데모 계정입니다.",
+    "rules.title": "규칙, 주의사항 및 고객지원",
+    "rules.item1": "모든 작품은 비상업적 팬 창작물이며 BTS 또는 HYBE와 공식적인 관련이 없습니다.",
+    "rules.item2": "연령 등급(+13, +16, +18), 오메가버스 및 민감한 콘텐츠 주의사항(CW)을 정확히 표기해 주세요.",
+    "rules.item3": "댓글에서 작가와 독자를 존중해 주세요. 비공개 신고는 @Fundadora_Borahae가 검토합니다.",
+    "rules.contactAdmin": "관리자에게 문의하기",
+    "admin.title": "관리자 전용 대시보드",
+    "admin.exportJson": ".json 백업 내보내기",
+    "admin.importJson": ".json 가져오기",
+    "admin.noReports": "대기 중인 신고 내역이 없습니다.",
+    "footer.rules": "규칙 및 주의사항",
+    "footer.support": "관리자 문의 / 지원",
+    "footer.resetDemo": "데모 초기화",
+    "preview.title": "게시 전 미리보기",
+    "preview.subtitle": "독자에게 표시될 작품과 사운드트랙 화면입니다.",
+    "preview.keepEditing": "계속 수정하기",
+    "preview.publishNow": "지금 게시하기",
+    "report.title": "관리자에게 신고하기",
+    "report.subtitle": "@Fundadora_Borahae가 비공개로 검토합니다",
+    "report.reasonLabel": "신고 사유 *",
+    "report.reason1": "콘텐츠 주의사항(CW) 누락",
+    "report.reason2": "연령 등급 오류",
+    "report.reason3": "괴롭힘 또는 비방",
+    "report.reason4": "표절 또는 무단 도용",
+    "report.reason5": "기술 문의 또는 건의사항",
+    "report.detailsLabel": "추가 설명 (선택)",
+    "report.detailsPlaceholder": "상황을 간략히 설명해 주세요...",
+    "report.send": "신고 제출",
+    "auth.title": "Borahae Archive 계정",
+    "auth.quickAccess": "원클릭 데모 체험:",
+    "auth.adminDemo": "관리자 데모",
+    "auth.authorDemo": "작가 데모",
+    "auth.readerDemo": "독자 데모",
+    "auth.usernameLabel": "사용자 이름",
+    "auth.usernamePlaceholder": "예: Starlight_ARMY",
+    "auth.roleLabel": "커뮤니티 역할",
+    "auth.roleReader": "독자",
+    "auth.roleAuthor": "작가",
+    "auth.enter": "로그인",
+    "common.cancel": "취소",
+    "common.words": "단어",
+    "common.minRead": "분 소요",
+    "common.noResults": "조건에 맞는 AU가 없습니다."
+  }
+};
+
+const DEFAULT_STORIES = [
+  {
+    id: "au-frecuencia-4b",
+    title: "Frecuencia 4B",
+    author: "@Valkiria_Hex",
+    pairing: "Yoonmin",
+    language: "es",
+    status: "completed",
+    rating: "T",
+    setting: "Seúl Nocturno • Radio Pirata",
+    visibility: "published",
+    omegaverse: false,
+    warnings: "Nostalgia, insomnio",
+    tags: ["radio nocturna", "slow burn", "música", "lluvia", "vecinos"],
+    soundtrack: "BTS - 00:00 (Zero O'Clock)",
+    synopsis: "Cada madrugada a las 4:04 AM, una emisora clandestina transmite melodías de piano desde el departamento 4B. Jimin solo quiere dormir, pero termina sintonizando la voz de Yoongi.",
+    chapterTitle: "Capítulo 1: Estática en el cuarto piso",
+    noteStart: "¡Gracias por leer Frecuencia 4B! Recomiendo escucharlo con auriculares de noche.",
+    chapterContent: "La lluvia golpeaba el cristal del balcón con un ritmo constante cuando Jimin giró el dial de su vieja radio portátil.\n\nNo esperaba encontrar nada más que ruido blanco a esa hora, pero entre la estática surgió una nota grave de piano seguida de una voz baja, cansada y extrañamente cálida.\n\n—Si todavía seguís despierto en este edificio —dijo la voz al micrófono—, esta melodía es para vos.\n\nJimin miró hacia el techo. En el departamento 4B, una luz tenue seguía encendida.",
+    noteEnd: "¿Qué les pareció este primer encuentro? ¡Los leo en comentarios!",
+    likes: 148,
+    comments: [
+      { user: "@Lector_Astral", text: "La atmósfera nocturna de este capítulo me atrapó desde la primera línea 💜" }
+    ]
+  },
+  {
+    id: "au-lente-nocturno",
+    title: "Lente Nocturno",
+    author: "@Valkiria_Hex",
+    pairing: "Taekook",
+    language: "es",
+    status: "ongoing",
+    rating: "M",
+    setting: "Tokio & Buenos Aires • Fotografía Analógica",
+    visibility: "published",
+    omegaverse: true,
+    warnings: "Angst moderado, dinámicas Alfa/Omega",
+    tags: ["omegaverse", "fotografía", "reencuentro", "arte", "destino"],
+    soundtrack: "V - Winter Bear",
+    synopsis: "Un rollo fotográfico sin revelar aparece cinco años después en una tienda de antigüedades. Cada fotografía guarda el rastro de un vínculo que ninguno de los dos logró olvidar.",
+    chapterTitle: "Capítulo 1: Revelado en cuarto oscuro",
+    noteStart: "Primer capítulo de Lente Nocturno. Ambientado en universo Omegaverse.",
+    chapterContent: "El olor a químicos de revelado impregnaba el estudio mientras Jungkook sostenía el negativo contra la luz roja.\n\nNo había olvidado esa sonrisa frente al objetivo, ni la forma en que el invierno parecía detenerse cada vez que Taehyung levantaba su cámara.",
+    noteEnd: "Próximo capítulo este fin de semana.",
+    likes: 212,
+    comments: []
+  }
+];
+let state = loadState();
+let currentStoryId = null;
+let readerFontSize = 16;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        lang: parsed.lang || "es",
+        user: parsed.user || { username: "@Lector_Astral", role: "reader" },
+        stories: Array.isArray(parsed.stories) && parsed.stories.length ? parsed.stories : DEFAULT_STORIES,
+        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : ["au-frecuencia-4b"],
+        history: Array.isArray(parsed.history) ? parsed.history : ["au-frecuencia-4b"],
+        reports: Array.isArray(parsed.reports) ? parsed.reports : []
+      };
+    }
+  } catch (e) {
+    console.warn("Error leyendo localStorage:", e);
+  }
+  return {
+    lang: "es",
+    user: { username: "@Lector_Astral", role: "reader" },
+    stories: JSON.parse(JSON.stringify(DEFAULT_STORIES)),
+    bookmarks: ["au-frecuencia-4b"],
+    history: ["au-frecuencia-4b"],
+    reports: []
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn("No se pudo guardar en localStorage:", e);
+  }
+}
+
+function t(key) {
+  const dict = I18N[state.lang] || I18N.es;
+  return dict[key] || I18N.es[key] || key;
+}
+
+function applyTranslations() {
+  document.documentElement.lang = state.lang;
+  const langSelect = document.getElementById("langSelect");
+  if (langSelect) langSelect.value = state.lang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    el.placeholder = t(key);
+  });
+
+  updateUserUI();
+  renderAll();
+}
+
+function countWords(text) {
+  const clean = (text || "").trim();
+  return clean ? clean.split(/\s+/).length : 0;
+}
+
+function escapeHTML(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderSoundtrackHTML(rawSoundtrack) {
+  const val = (rawSoundtrack || "").trim();
+  if (!val) return "";
+
+  const isDirectAudio = /\.(mp3|ogg|wav|m4a)(\?.*)?$/i.test(val) || /^data:audio\//i.test(val);
+  const isUrl = /^https?:\/\//i.test(val);
+
+  if (isDirectAudio) {
+    return `
+      <div class="soundtrack-box">
+        <strong>🎵 ${escapeHTML(t("soundtrack.title"))}</strong>
+        <audio controls preload="metadata" src="${escapeHTML(val)}" onerror="this.nextElementSibling.classList.remove('hidden')"></audio>
+        <p class="muted hidden" style="margin-top:0.4rem;">
+          ${escapeHTML(t("soundtrack.audioError"))}
+          <a href="${escapeHTML(val)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("soundtrack.openLink"))}</a>
+        </p>
+      </div>
+    `;
+  }
+
+  if (isUrl) {
+    return `
+      <div class="soundtrack-box">
+        <strong>🎵 ${escapeHTML(t("soundtrack.title"))}</strong>
+        <div style="margin-top:0.45rem;">
+          <a class="btn btn-secondary btn-sm" href="${escapeHTML(val)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("soundtrack.openLink"))}</a>
+        </div>
+      </div>
+    `;
+  }
+
+  const q = encodeURIComponent(val);
+  return `
+    <div class="soundtrack-box">
+      <strong>🎵 ${escapeHTML(t("soundtrack.title"))}:</strong> <span>${escapeHTML(val)}</span>
+      <div class="btn-group" style="margin-top:0.5rem;">
+        <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("soundtrack.searchYt"))}</a>
+        <a class="btn btn-secondary btn-sm" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("soundtrack.searchSpotify"))}</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderStoryCard(story) {
+  const words = countWords(story.chapterContent);
+  const mins = Math.max(1, Math.round(words / 200));
+  const isSaved = state.bookmarks.includes(story.id);
+  const canEdit = state.user && (state.user.role === "admin" || state.user.username === story.author);
+
+  return `
+    <article class="story-card">
+      <div>
+        <div class="badges-row" style="margin-bottom:0.5rem;">
+          <span class="badge">${escapeHTML(story.pairing)}</span>
+          <span class="badge">${escapeHTML(t("status." + story.status))}</span>
+          <span class="badge">${escapeHTML(t("rating." + story.rating))}</span>
+          <span class="badge">${escapeHTML(story.language.toUpperCase())}</span>
+          ${story.omegaverse ? `<span class="badge">Omegaverse</span>` : ""}
+        </div>
+
+        <h3 style="margin-bottom:0.2rem;">${escapeHTML(story.title)}</h3>
+        <p class="muted" style="margin-bottom:0.5rem;">${escapeHTML(story.author)} • ${escapeHTML(story.setting || "Borahae Universe")}</p>
+
+        ${story.warnings ? `<div class="badges-row" style="margin-bottom:0.5rem;"><span class="badge badge-warn">CW: ${escapeHTML(story.warnings)}</span></div>` : ""}
+
+        <p style="font-size:0.9rem; margin-bottom:0.65rem;">${escapeHTML(story.synopsis)}</p>
+
+        <div class="tags-row">
+          ${(story.tags || []).map((tag) => `<span class="tag">#${escapeHTML(tag)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div>
+        <p class="muted" style="font-size:0.8rem; margin-bottom:0.6rem;">
+          ${words} ${escapeHTML(t("common.words"))} • ~${mins} ${escapeHTML(t("common.minRead"))} • ❤️ ${story.likes || 0}
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" onclick="openStory('${story.id}')">${escapeHTML(t("reader.readBtn"))}</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleBookmark('${story.id}')">${escapeHTML(isSaved ? t("reader.savedBtn") : t("reader.saveBtn"))}</button>
+          ${canEdit ? `<button class="btn btn-ghost btn-sm" onclick="editStory('${story.id}')">${escapeHTML(t("reader.editBtn"))}</button>` : ""}
+          <button class="btn btn-ghost btn-sm" onclick="openReportModal('${escapeHTML(story.title)}')">${escapeHTML(t("reader.reportBtn"))}</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderExplore() {
+  const search = (document.getElementById("filterSearch")?.value || "").toLowerCase().trim();
+  const pairing = document.getElementById("filterPairing")?.value || "";
+  const status = document.getElementById("filterStatus")?.value || "";
+  const rating = document.getElementById("filterRating")?.value || "";
+  const length = document.getElementById("filterLength")?.value || "";
+  const lang = document.getElementById("filterLang")?.value || "";
+  const omegaverse = document.getElementById("filterOmegaverse")?.value || "";
+  const includeRaw = (document.getElementById("filterIncludeTags")?.value || "").toLowerCase();
+  const excludeRaw = (document.getElementById("filterExcludeTags")?.value || "").toLowerCase();
+
+  const includeTags = includeRaw.split(",").map((s) => s.trim()).filter(Boolean);
+  const excludeTags = excludeRaw.split(",").map((s) => s.trim()).filter(Boolean);
+
+  const visibleStories = state.stories.filter((s) => {
+    if (s.visibility !== "published" && state.user?.role !== "admin" && state.user?.username !== s.author) {
+      return false;
+    }
+    if (pairing && s.pairing !== pairing) return false;
+    if (status && s.status !== status) return false;
+    if (rating && s.rating !== rating) return false;
+    if (lang && s.language !== lang) return false;
+    if (omegaverse === "only" && !s.omegaverse) return false;
+    if (omegaverse === "exclude" && s.omegaverse) return false;
+
+    const words = countWords(s.chapterContent);
+    if (length === "short" && words >= 3000) return false;
+    if (length === "medium" && (words < 3000 || words > 15000)) return false;
+    if (length === "long" && words <= 15000) return false;
+
+    const haystack = `${s.title} ${s.author} ${s.synopsis} ${(s.tags || []).join(" ")} ${s.warnings || ""}`.toLowerCase();
+    if (search && !haystack.includes(search)) return false;
+
+    for (const inc of includeTags) {
+      if (!haystack.includes(inc)) return false;
+    }
+    for (const exc of excludeTags) {
+      if (haystack.includes(exc)) return false;
+    }
+
+    return true;
+  });
+
+  const statsEl = document.getElementById("heroStats");
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <span class="stat-pill">📚 ${state.stories.length} AUs</span>
+      <span class="stat-pill">🌐 ES • EN • PT • KO</span>
+      <span class="stat-pill">💜 ${state.user ? escapeHTML(state.user.username) : "Invitado"}</span>
+    `;
+  }
+
+  const listEl = document.getElementById("storiesList");
+  if (listEl) {
+    listEl.innerHTML = visibleStories.length
+      ? visibleStories.map(renderStoryCard).join("")
+      : `<div class="panel"><p class="muted">${escapeHTML(t("common.noResults"))}</p></div>`;
+  }
+
+  const contBlock = document.getElementById("continueReadingBlock");
+  const contList = document.getElementById("continueReadingList");
+  const recentStories = state.history
+    .map((id) => state.stories.find((s) => s.id === id))
+    .filter(Boolean)
+    .slice(0, 2);
+
+  if (contBlock && contList) {
+    if (recentStories.length) {
+      contBlock.classList.remove("hidden");
+      contList.innerHTML = recentStories
+        .map(
+          (s) => `
+          <div class="story-card">
+            <div>
+              <strong>${escapeHTML(s.title)}</strong>
+              <p class="muted">${escapeHTML(s.author)} • ${escapeHTML(s.chapterTitle)}</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openStory('${s.id}')">${escapeHTML(t("reader.readBtn"))}</button>
+          </div>
+        `
+        )
+        .join("");
+    } else {
+      contBlock.classList.add("hidden");
+    }
+  }
+}
+
+function resetFilters() {
   ["filterSearch", "filterPairing", "filterStatus", "filterRating", "filterLength", "filterLang", "filterOmegaverse", "filterIncludeTags", "filterExcludeTags"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
   renderExplore();
-}
-
-function openStory(id) {
+    }
+    function openStory(id) {
   const story = state.stories.find((s) => s.id === id);
   if (!story) return;
 
