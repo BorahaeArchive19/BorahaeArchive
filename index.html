@@ -1,1 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borahae Archive — Comunidad BTS AU</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigateTo('explore')">
+        <div class="brand-logo">💜</div>
+        <span class="brand-name">Borahae Archive</span>
+      </div>
 
+      <div class="topbar-actions">
+        <select id="langSelect" class="lang-select" aria-label="Idioma">
+          <option value="es">🌐 ES</option>
+          <option value="en">🌐 EN</option>
+          <option value="pt">🌐 PT</option>
+          <option value="ko">🌐 KO</option>
+        </select>
+
+        <button id="userChipBtn" class="btn btn-secondary btn-sm" onclick="openAuthModal()">
+          <span id="userChipText" data-i18n="nav.account">Cuenta</span>
+        </button>
+
+        <button id="menuToggleBtn" class="icon-btn" onclick="toggleMobileNav()" aria-label="Menú">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mainNav" class="main-nav">
+      <button class="nav-link active" data-view="explore" onclick="navigateTo('explore')" data-i18n="nav.explore">Explorar AUs</button>
+      <button class="nav-link" data-view="library" onclick="navigateTo('library')" data-i18n="nav.library">Mi Biblioteca</button>
+      <button class="nav-link" data-view="publish" onclick="navigateTo('publish')" data-i18n="nav.publish">Publicar AU</button>
+      <button class="nav-link" data-view="community" onclick="navigateTo('community')" data-i18n="nav.community">Comunidad</button>
+      <button class="nav-link" data-view="rules" onclick="navigateTo('rules')" data-i18n="nav.rules">Reglas</button>
+      <button id="adminNavBtn" class="nav-link admin-only hidden" data-view="admin" onclick="navigateTo('admin')" data-i18n="nav.admin">Administración</button>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="appMain" class="container">
+    <!-- VISTA 1: EXPLORAR -->
+    <section id="view-explore" class="view-section active">
+      <div class="hero-card">
+        <h1 data-i18n="hero.title">Archivo Cósmico de Historias & AUs BTS</h1>
+        <p data-i18n="hero.subtitle">Leé, guardá y publicá universos alternativos con etiquetas detalladas, ambientación mundial, advertencias claras y banda sonora libre.</p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <!-- SEGUIR LEYENDO -->
+      <div id="continueReadingBlock" class="panel hidden">
+        <div class="panel-header">
+          <h2 data-i18n="explore.continueReading">Seguir leyendo</h2>
+        </div>
+        <div id="continueReadingList" class="continue-grid"></div>
+      </div>
+
+      <!-- FILTROS AVANZADOS -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 data-i18n="filters.title">Buscar y Filtrar AUs</h2>
+          <button class="btn btn-ghost btn-sm" onclick="resetFilters()" data-i18n="filters.reset">Limpiar filtros</button>
+        </div>
+
+        <div class="filters-grid">
+          <input type="text" id="filterSearch" class="input" data-i18n-placeholder="filters.searchPlaceholder" placeholder="Título, autor, sinopsis o palabra clave..." oninput="renderExplore()" />
+
+          <select id="filterPairing" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allPairings">Todos los ships / parejas</option>
+            <option value="Taekook">Taekook (V + Jungkook)</option>
+            <option value="Yoonmin">Yoonmin (Suga + Jimin)</option>
+            <option value="Namjin">Namjin (RM + Jin)</option>
+            <option value="Jihope">Jihope (Jimin + J-Hope)</option>
+            <option value="OT7">OT7 / Grupal</option>
+          </select>
+
+          <select id="filterStatus" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allStatuses">Todos los estados</option>
+            <option value="ongoing" data-i18n="status.ongoing">En curso</option>
+            <option value="completed" data-i18n="status.completed">Terminado</option>
+            <option value="oneshot" data-i18n="status.oneshot">One-shot</option>
+          </select>
+
+          <select id="filterRating" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allRatings">Todas las clasificaciones</option>
+            <option value="G" data-i18n="rating.G">Todo público</option>
+            <option value="T" data-i18n="rating.T">+13</option>
+            <option value="M" data-i18n="rating.M">+16</option>
+            <option value="E" data-i18n="rating.E">+18</option>
+          </select>
+
+          <select id="filterLength" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allLengths">Cualquier extensión</option>
+            <option value="short" data-i18n="length.short">Corta (&lt; 3.000 pal.)</option>
+            <option value="medium" data-i18n="length.medium">Media (3.000 - 15.000 pal.)</option>
+            <option value="long" data-i18n="length.long">Larga (&gt; 15.000 pal.)</option>
+          </select>
+
+          <select id="filterLang" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allLangs">Todos los idiomas</option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="ko">한국어</option>
+          </select>
+
+          <select id="filterOmegaverse" class="select" onchange="renderExplore()">
+            <option value="" data-i18n="filters.allOmegaverse">Omegaverse: Todos</option>
+            <option value="only" data-i18n="filters.onlyOmegaverse">Solo Omegaverse</option>
+            <option value="exclude" data-i18n="filters.excludeOmegaverse">Excluir Omegaverse</option>
+          </select>
+
+          <input type="text" id="filterIncludeTags" class="input" data-i18n-placeholder="filters.includeTags" placeholder="Incluir etiquetas (ej. angst, café)..." oninput="renderExplore()" />
+          <input type="text" id="filterExcludeTags" class="input" data-i18n-placeholder="filters.excludeTags" placeholder="Excluir etiquetas (ej. muerte, drama)..." oninput="renderExplore()" />
+        </div>
+      </div>
+
+      <div id="storiesList" class="stories-grid"></div>
+    </section>
+
+    <!-- VISTA 2: DETALLE DE HISTORIA / LECTOR -->
+    <section id="view-story" class="view-section">
+      <div class="reader-topbar">
+        <button class="btn btn-secondary btn-sm" onclick="navigateTo('explore')" data-i18n="reader.back">← Volver al archivo</button>
+        <div class="font-controls">
+          <button class="btn btn-ghost btn-sm" onclick="changeFontSize(-1)">A-</button>
+          <button class="btn btn-ghost btn-sm" onclick="changeFontSize(1)">A+</button>
+        </div>
+      </div>
+      <div id="storyDetailContainer"></div>
+    </section>
+
+    <!-- VISTA 3: MI BIBLIOTECA -->
+    <section id="view-library" class="view-section">
+      <div class="panel">
+        <h2 data-i18n="library.title">Mi Biblioteca e Historial</h2>
+        <p class="muted" data-i18n="library.subtitle">Tus AUs guardados, favoritos y progreso reciente en este dispositivo.</p>
+      </div>
+      <div id="libraryList" class="stories-grid"></div>
+  </section>
+                  <!-- VISTA 4: PUBLICAR / EDITAR AU -->
+    <section id="view-publish" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="publishFormTitle" data-i18n="publish.title">Estudio de Publicación</h2>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetPublishForm()" data-i18n="publish.new">Nuevo borrador</button>
+        </div>
+
+        <form id="publishForm" class="form-stack" onsubmit="handlePublishSubmit(event)">
+          <input type="hidden" id="editStoryId" />
+
+          <label class="field">
+            <span data-i18n="publish.storyTitle">Título del AU *</span>
+            <input type="text" id="pubTitle" class="input" required />
+          </label>
+
+          <div class="form-row">
+            <label class="field">
+              <span data-i18n="publish.pairing">Ship / Pareja principal *</span>
+              <select id="pubPairing" class="select">
+                <option value="Taekook">Taekook</option>
+                <option value="Yoonmin">Yoonmin</option>
+                <option value="Namjin">Namjin</option>
+                <option value="Jihope">Jihope</option>
+                <option value="OT7">OT7</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="publish.language">Idioma de la obra</span>
+              <select id="pubLanguage" class="select">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+                <option value="ko">한국어</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span data-i18n="publish.status">Estado</span>
+              <select id="pubStatus" class="select">
+                <option value="ongoing" data-i18n="status.ongoing">En curso</option>
+                <option value="completed" data-i18n="status.completed">Terminado</option>
+                <option value="oneshot" data-i18n="status.oneshot">One-shot</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="publish.rating">Clasificación</span>
+              <select id="pubRating" class="select">
+                <option value="G" data-i18n="rating.G">Todo público</option>
+                <option value="T" data-i18n="rating.T">+13</option>
+                <option value="M" data-i18n="rating.M">+16</option>
+                <option value="E" data-i18n="rating.E">+18</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span data-i18n="publish.setting">Ambientación / Región</span>
+              <input type="text" id="pubSetting" class="input" placeholder="Ej. Seúl nocturno, Buenos Aires, Tokio..." />
+            </label>
+
+            <label class="field">
+              <span data-i18n="publish.visibility">Visibilidad</span>
+              <select id="pubVisibility" class="select">
+                <option value="published" data-i18n="visibility.published">Publicado</option>
+                <option value="draft" data-i18n="visibility.draft">Borrador privado</option>
+                <option value="scheduled" data-i18n="visibility.scheduled">Programado</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="pubOmegaverse" />
+            <span data-i18n="publish.omegaverse">Este AU pertenece al universo Omegaverse</span>
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.warnings">Advertencias de contenido (CW)</span>
+            <input type="text" id="pubWarnings" class="input" placeholder="Ej. Angst intenso, mención de duelo, sin advertencias..." />
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.tags">Etiquetas (separadas por coma)</span>
+            <input type="text" id="pubTags" class="input" placeholder="slow burn, cafetería, lluvia, universitario..." />
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.soundtrack">Soundtrack libre (URL .mp3 directa, link de YouTube/Spotify o nombre de canción)</span>
+            <input type="text" id="pubSoundtrack" class="input" placeholder="Ej. https://...song.mp3 o 'BTS - Spring Day'" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.synopsis">Sinopsis *</span>
+            <textarea id="pubSynopsis" class="textarea" rows="3" required></textarea>
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.chapterTitle">Título del Capítulo 1 *</span>
+            <input type="text" id="pubChapterTitle" class="input" required />
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.authorNoteStart">Nota inicial del autor (opcional)</span>
+            <textarea id="pubNoteStart" class="textarea" rows="2"></textarea>
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.chapterContent">Contenido del capítulo *</span>
+            <textarea id="pubChapterContent" class="textarea" rows="10" required oninput="updateWordCounter()"></textarea>
+            <small id="liveWordCounter" class="muted">0 palabras • ~0 min de lectura</small>
+          </label>
+
+          <label class="field">
+            <span data-i18n="publish.authorNoteEnd">Nota final del autor (opcional)</span>
+            <textarea id="pubNoteEnd" class="textarea" rows="2"></textarea>
+          </label>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" onclick="openPreviewModal()" data-i18n="publish.preview">Vista previa</button>
+            <button type="submit" class="btn btn-primary" data-i18n="publish.submit">Guardar y Publicar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISTA 5: COMUNIDAD -->
+    <section id="view-community" class="view-section">
+      <div class="panel">
+        <h2 data-i18n="community.title">Autores y Comunidad</h2>
+        <p class="muted" data-i18n="community.subtitle">Perfiles activos, avisos de la administración y cuentas de prueba.</p>
+      </div>
+      <div id="communityProfilesList" class="stories-grid"></div>
+    </section>
+
+    <!-- VISTA 6: REGLAS Y SOPORTE -->
+    <section id="view-rules" class="view-section">
+      <div class="panel">
+        <h2 data-i18n="rules.title">Reglas, Advertencias y Soporte</h2>
+        <ul class="rules-list">
+          <li data-i18n="rules.item1">Toda obra es ficción creada por fans sin fines comerciales ni vínculo oficial con BTS o HYBE.</li>
+          <li data-i18n="rules.item2">Etiquetá correctamente clasificaciones (+13, +16, +18), Omegaverse y advertencias de contenido sensible (CW).</li>
+          <li data-i18n="rules.item3">Respetá a autores y lectores en comentarios; cualquier reporte confidencial es revisado por @Fundadora_Borahae.</li>
+        </ul>
+        <div class="btn-group" style="margin-top: 1rem;">
+          <button class="btn btn-primary" onclick="openReportModal('Soporte General / Consulta')" data-i18n="rules.contactAdmin">Enviar consulta a Administración</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 7: ADMINISTRACIÓN -->
+    <section id="view-admin" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 data-i18n="admin.title">Panel Exclusivo de Administración</h2>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()" data-i18n="admin.exportJson">Exportar respaldo .json</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              <span data-i18n="admin.importJson">Importar .json</span>
+              <input type="file" accept=".json" onchange="importBackupJSON(event)" hidden />
+            </label>
+          </div>
+        </div>
+        <div id="adminReportsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Borahae Archive</strong> •
+        <a href="javascript:void(0)" onclick="navigateTo('rules')" data-i18n="footer.rules">Reglas y Advertencias</a> •
+        <a href="javascript:void(0)" onclick="openReportModal('Consulta / Soporte')" data-i18n="footer.support">Consulta / Soporte a Administración</a>
+      </div>
+      <div class="footer-bottom">
+        <span>I Purple You • Comunidad BTS AU</span>
+        <button class="btn btn-secondary btn-sm" onclick="resetDemoData()" data-i18n="footer.resetDemo">Restablecer demo</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: VISTA PREVIA -->
+  <div id="previewModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 data-i18n="preview.title">Vista previa antes de publicar</h3>
+          <p class="muted" data-i18n="preview.subtitle">Así verán los lectores tu historia y tu soundtrack.</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('previewModal')">✕</button>
+      </div>
+      <div id="previewBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('previewModal')" data-i18n="preview.keepEditing">Seguir editando</button>
+        <button class="btn btn-primary" onclick="confirmPublishFromPreview()" data-i18n="preview.publishNow">Publicar ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REPORTE CONFIDENCIAL -->
+  <div id="reportModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 data-i18n="report.title">Reportar a la Administración</h3>
+          <p class="muted" data-i18n="report.subtitle">Envío confidencial revisado por @Fundadora_Borahae</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('reportModal')">✕</button>
+      </div>
+      <form onsubmit="submitReport(event)" class="form-stack">
+        <input type="text" id="reportTarget" class="input" readonly />
+        <label class="field">
+          <span data-i18n="report.reasonLabel">Motivo del reporte *</span>
+          <select id="reportReason" class="select">
+            <option value="cw" data-i18n="report.reason1">Falta de advertencias de contenido (CW)</option>
+            <option value="rating" data-i18n="report.reason2">Clasificación de edad incorrecta</option>
+            <option value="harassment" data-i18n="report.reason3">Acoso o falta de respeto</option>
+            <option value="plagiarism" data-i18n="report.reason4">Plagio o robo de obra</option>
+            <option value="support" data-i18n="report.reason5">Consulta o sugerencia técnica</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="report.detailsLabel">Descripción adicional (opcional)</span>
+          <textarea id="reportDetails" class="textarea" rows="3" data-i18n-placeholder="report.detailsPlaceholder" placeholder="Describe brevemente qué ocurrió..."></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('reportModal')" data-i18n="common.cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary" data-i18n="report.send">Enviar Reporte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CUENTA Y ACCESO RÁPIDO -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="auth.title">Cuenta en Borahae Archive</h3>
+        <button class="icon-btn" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" data-i18n="auth.quickAccess">Acceso rápido de prueba (1 clic):</p>
+        <div class="demo-accounts-grid">
+          <button type="button" class="btn btn-secondary" onclick="loginAsDemo('admin')">
+            <span data-i18n="auth.adminDemo">Admin Demo</span><br><small>@Fundadora_Borahae</small>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="loginAsDemo('author')">
+            <span data-i18n="auth.authorDemo">Autor Demo</span><br><small>@Valkiria_Hex</small>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="loginAsDemo('reader')">
+            <span data-i18n="auth.readerDemo">Lector Demo</span><br><small>@Lector_Astral</small>
+          </button>
+        </div>
+
+        <hr class="divider" />
+
+        <form onsubmit="handleCustomLogin(event)" class="form-stack">
+          <label class="field">
+            <span data-i18n="auth.usernameLabel">Nombre de usuario</span>
+            <input type="text" id="loginUsername" class="input" data-i18n-placeholder="auth.usernamePlaceholder" placeholder="Ej. Starlight_ARMY" required />
+          </label>
+          <label class="field">
+            <span data-i18n="auth.roleLabel">Rol en la comunidad</span>
+            <select id="loginRole" class="select">
+              <option value="reader" data-i18n="auth.roleReader">Lector/a</option>
+              <option value="author" data-i18n="auth.roleAuthor">Autor/a</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary" data-i18n="auth.enter">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
