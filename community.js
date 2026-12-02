@@ -191,4 +191,28 @@ function renderCommunity() {
     )
     .join("");
     }
-  
+  function mountCommunityProfileUI() {
+  const communitySec = document.getElementById("view-community");
+  if (communitySec && !document.getElementById("editProfileBtn")) {
+    const header = communitySec.querySelector(".panel-header") || communitySec.querySelector(".panel");
+    if (header) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "editProfileBtn";
+      btn.className = "btn btn-primary btn-sm";
+      btn.textContent = "✏️ Editar perfil";
+      btn.onclick = openProfileEditor;
+      header.appendChild(btn);
+    }
+  }
+      const modal = document.getElementById("profileModal");
+  if (modal && !modal.innerHTML.trim()) {
+    modal.innerHTML = `<div class="modal-card"><div class="modal-header"><div><h3>Editar perfil</h3><p class="muted">Personalizá tu presentación y gustos.</p></div><button type="button" class="icon-btn" onclick="closeModal('profileModal')">✕</button></div><form onsubmit="saveUserProfile(event)" class="form-stack"><label class="field"><span>Nombre o @usuario visible</span><input type="text" id="profUsername" class="input" required /></label><label class="field"><span>Rol / Etiqueta</span><select id="profRole" class="select"><option value="reader">Lector/a</option><option value="author">Autor/a</option><option value="admin">Administración</option></select></label><label class="field"><span>Ships / Temáticas favoritas</span><input type="text" id="profFavorites" class="input" /></label><label class="field"><span>Biografía / Presentación</span><textarea id="profBio" class="textarea" rows="5"></textarea></label><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('profileModal')">Cancelar</button><button type="submit" class="btn btn-primary">Guardar perfil</button></div></form></div>`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  mountCommunityProfileUI();
+  if (typeof renderCommunity === "function") renderCommunity();
+});
+
