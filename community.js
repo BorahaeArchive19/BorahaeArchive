@@ -4,23 +4,24 @@ function ensureCommunityState() {
       "@Fundadora_Borahae": {
         username: "@Fundadora_Borahae",
         role: "admin",
-        favorites: "OT7, Yoonmin, Taekook",
-        bio: "Creadora y administradora de Borahae Archive. Espacio abierto para perfiles y publicaciones libres."
+        favorites: "OT7, Yoonmin, Taekook, historias nocturnas",
+        bio: "Creadora y administradora de Borahae Archive. Espacio abierto para que autores y lectores compartan historias y se presenten libremente."
       },
       "@Valkiria_Hex": {
         username: "@Valkiria_Hex",
         role: "author",
-        favorites: "Yoonmin, Taekook, slow burn, música",
-        bio: "Autora de Frecuencia 4B y Lente Nocturno."
+        favorites: "Yoonmin, Taekook, slow burn, música, fotografía",
+        bio: "Autora de Frecuencia 4B y Lente Nocturno. Me gusta escribir relatos con clima nocturno y banda sonora."
       },
       "@Lector_Astral": {
         username: "@Lector_Astral",
         role: "reader",
-        favorites: "Angst con final feliz, cafeterías, AUs",
-        bio: "Lector/a de la comunidad."
+        favorites: "Angst con final feliz, cafeterías, universos alternativos",
+        bio: "Lector/a constante del archivo. Siempre comentando y descubriendo AUs nuevos."
       }
     };
   }
+
   if (!Array.isArray(state.communityPosts)) {
     state.communityPosts = [
       {
@@ -28,13 +29,14 @@ function ensureCommunityState() {
         author: "@Fundadora_Borahae",
         role: "admin",
         category: "Aviso",
-        title: "Bienvenidos/as al muro de la comunidad",
-        content: "Acá podés editar tu perfil y publicar presentaciones, avisos o textos sin límite de extensión.",
+        title: "Bienvenidos/as al muro de perfiles y publicaciones",
+        content: "Acá cada autor y lector puede editar su perfil y publicar presentaciones, avisos de capítulos, recomendaciones o textos largos sin límite de extensión.",
         date: "Comunidad"
       }
     ];
   }
 }
+
 function getRoleLabel(role) {
   if (role === "admin") return "Administración";
   if (role === "author") return "Autor/a";
@@ -55,129 +57,13 @@ function getCurrentProfile() {
   return state.profiles[uname];
 }
 
-function mountCommunityModule() {
-  const root = document.getElementById("communityModuleRoot");
-  if (!root) return;
-
-  root.innerHTML = `
-    <div class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Autores, Lectores y Comunidad</h2>
-          <p class="muted">Perfiles editables y publicaciones sin límite de extensión.</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openProfileEditor()">✏️ Editar mi perfil</button>
-      </div>
-      <div id="activeUserProfileCard" class="soundtrack-box"></div>
-    </div>
-
-    <div class="panel">
-      <h3>📝 Nueva publicación</h3>
-      <form id="communityPostForm" class="form-stack" onsubmit="handleCommunityPostSubmit(event)">
-        <div class="form-row">
-          <label class="field">
-            <span>Categoría</span>
-            <select id="postCategory" class="select">
-              <option value="Presentación">Presentación</option>
-              <option value="Aviso">Aviso</option>
-              <option value="Reflexión">Reflexión</option>
-              <option value="Recomendación">Recomendación</option>
-              <option value="Charla">Charla</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Título (opcional)</span>
-            <input type="text" id="postTitle" class="input" />
-          </label>
-        </div>
-        <label class="field">
-          <span>Contenido (sin límite de largo) *</span>
-          <textarea id="postContent" class="textarea" rows="6" required></textarea>
-        </label>
-        <div><button type="submit" class="btn btn-primary">Publicar</button></div>
-      </form>
-    </div>
-
-    <div class="panel">
-      <div class="panel-header">
-        <h3>💬 Muro de la Comunidad</h3>
-        <select id="postFilterCategory" class="select" style="max-width:210px;" onchange="renderCommunityPosts()">
-          <option value="">Todas las categorías</option>
-          <option value="Presentación">Presentación</option>
-          <option value="Aviso">Aviso</option>
-          <option value="Reflexión">Reflexión</option>
-          <option value="Recomendación">Recomendación</option>
-          <option value="Charla">Charla</option>
-        </select>
-      </div>
-      <div id="communityPostsList" class="form-stack"></div>
-    </div>
-
-    <div class="panel">
-      <h3>💜 Perfiles</h3>
-      <div id="communityProfilesList" class="stories-grid" style="margin-top:0.75rem;"></div>
-    </div>
-  `;
-}
-function renderActiveUserProfileCard() {
-  const card = document.getElementById("activeUserProfileCard");
-  if (!card) return;
-  const p = getCurrentProfile();
-
-  card.innerHTML = `
-    <div class="badges-row" style="margin-bottom:0.35rem;">
-      <span class="badge">${escapeHTML(getRoleLabel(p.role))}</span>
-      <span class="badge">Perfil activo</span>
-    </div>
-    <h3 style="margin-bottom:0.2rem;">${escapeHTML(p.username)}</h3>
-    ${p.favorites ? `<p class="profile-meta-line"><strong>Favoritos:</strong> ${escapeHTML(p.favorites)}</p>` : ""}
-    <div class="post-body-full">${escapeHTML(p.bio || "Todavía no completaste tu biografía. Tocá 'Editar mi perfil' para presentarte.")}</div>
-  `;
-}
-
 function openProfileEditor() {
-  const modal = document.getElementById("profileModal");
-  if (!modal) return;
   const p = getCurrentProfile();
-
-  modal.innerHTML = `
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3>Editar perfil</h3>
-          <p class="muted">Personalizá tu presentación, gustos y rol.</p>
-        </div>
-        <button class="icon-btn" onclick="closeModal('profileModal')">✕</button>
-      </div>
-      <form onsubmit="saveUserProfile(event)" class="form-stack">
-        <label class="field">
-          <span>Nombre o @usuario visible</span>
-          <input type="text" id="profUsername" class="input" value="${escapeHTML(p.username)}" required />
-        </label>
-        <label class="field">
-          <span>Rol / Etiqueta</span>
-          <select id="profRole" class="select">
-            <option value="reader" ${p.role === "reader" ? "selected" : ""}>Lector/a</option>
-            <option value="author" ${p.role === "author" ? "selected" : ""}>Autor/a</option>
-            <option value="admin" ${p.role === "admin" ? "selected" : ""}>Administración</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Ships / Temáticas favoritas</span>
-          <input type="text" id="profFavorites" class="input" value="${escapeHTML(p.favorites || "")}" />
-        </label>
-        <label class="field">
-          <span>Biografía / Presentación (sin límite de largo)</span>
-          <textarea id="profBio" class="textarea" rows="5">${escapeHTML(p.bio || "")}</textarea>
-        </label>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('profileModal')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar perfil</button>
-        </div>
-      </form>
-    </div>
-  `;
-  modal.classList.add("open");
+  document.getElementById("profUsername").value = p.username;
+  document.getElementById("profRole").value = p.role || "reader";
+  document.getElementById("profFavorites").value = p.favorites || "";
+  document.getElementById("profBio").value = p.bio || "";
+  document.getElementById("profileModal").classList.add("open");
 }
 
 function saveUserProfile(e) {
@@ -197,7 +83,6 @@ function saveUserProfile(e) {
   closeModal("profileModal");
   showToast("💜 Perfil guardado");
 }
-
 function handleCommunityPostSubmit(e) {
   e.preventDefault();
   const p = getCurrentProfile();
@@ -219,7 +104,7 @@ function handleCommunityPostSubmit(e) {
   saveState();
   document.getElementById("communityPostForm").reset();
   renderCommunityPosts();
-  showToast("💜 Publicación compartida");
+  showToast("💜 Publicación compartida en Comunidad");
 }
 
 function deleteCommunityPost(postId) {
@@ -228,6 +113,22 @@ function deleteCommunityPost(postId) {
   saveState();
   renderCommunityPosts();
   showToast("Publicación eliminada");
+}
+
+function renderActiveUserProfileCard() {
+  const card = document.getElementById("activeUserProfileCard");
+  if (!card) return;
+  const p = getCurrentProfile();
+
+  card.innerHTML = `
+    <div class="badges-row" style="margin-bottom:0.35rem;">
+      <span class="badge">${escapeHTML(getRoleLabel(p.role))}</span>
+      <span class="badge">Perfil activo</span>
+    </div>
+    <h3 style="margin-bottom:0.2rem;">${escapeHTML(p.username)}</h3>
+    ${p.favorites ? `<p class="profile-meta-line"><strong>Favoritos:</strong> ${escapeHTML(p.favorites)}</p>` : ""}
+    <div class="post-body-full">${escapeHTML(p.bio || "Todavía no completaste tu biografía. Tocá 'Editar mi perfil' para presentarte.")}</div>
+  `;
 }
 
 function renderCommunityPosts() {
@@ -264,16 +165,16 @@ function renderCommunityPosts() {
     .join("");
 }
 
-window.renderCommunity = function () {
+function renderCommunity() {
   ensureCommunityState();
-  mountCommunityModule();
   renderActiveUserProfileCard();
   renderCommunityPosts();
 
   const el = document.getElementById("communityProfilesList");
   if (!el) return;
 
-  el.innerHTML = Object.values(state.profiles)
+  const profiles = Object.values(state.profiles);
+  el.innerHTML = profiles
     .map(
       (p) => `
       <div class="story-card">
@@ -289,11 +190,5 @@ window.renderCommunity = function () {
     `
     )
     .join("");
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-  ensureCommunityState();
-  mountCommunityModule();
-  window.renderCommunity();
-});
-    
+    }
+  
